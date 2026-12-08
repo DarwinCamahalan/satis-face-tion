@@ -502,7 +502,7 @@ def camera_loop():
     # ALWAYS CHANGE ME 
     
     # classifier = load_model(r'C:\Users\User\Desktop\satis-face-tion\ai_trained_model\model.h5')
-    classifier = load_model(r'D:\CODES\satis-face-tion\ai_trained_model\model.h5')
+    classifier = load_model(os.path.join('ai_trained_model', 'model.h5'))
     
     
     emotion_labels = ['Unsatisfied', 'Unsatisfied', 'Satisfied', 'Satisfied', 'Unsatisfied', 'Satisfied']
@@ -537,7 +537,7 @@ def camera_loop():
         # ALWAYS CHANGE ME     
 
         # face_classifier = cv2.CascadeClassifier(r'C:\Users\User\Desktop\satis-face-tion\ai_trained_model\haarcascades\haarcascade_frontalface_default.xml')
-        face_classifier = cv2.CascadeClassifier(r'D:\CODES\satis-face-tion\ai_trained_model\haarcascades\haarcascade_frontalface_default.xml')
+        face_classifier = cv2.CascadeClassifier(os.path.join('ai_trained_model', 'haarcascades', 'haarcascade_frontalface_default.xml'))
         
         
         faces = face_classifier.detectMultiScale(gray, scaleFactor=1.3, minNeighbors=5)

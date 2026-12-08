@@ -1,0 +1,61 @@
+name: Release
+
+# Builds the Windows app and attaches it to a GitHub release.
+# Run it by hand (Actions > Release > Run workflow) to get the zip as a build artifact,
+# or push a tag such as v1.0.0 to publish it on the releases page.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # TensorFlow 2.15 is the last release whose Keras still loads this .h5 model unchanged.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "tensorflow==2.15.1" "opencv-python<4.11" "numpy<2" pillow matplotlib "pyinstaller>=6.3"
+
+      # --contents-directory . keeps the model and images next to the .exe, where the app looks for them.
+      - name: Build
+        run: >
+          pyinstaller main.py --noconfirm --windowed
+          --name "Satis-FACE-tion"
+          --icon images/favicon.ico
+          --contents-directory .
+          --add-data "images;images"
+          --add-data "ai_trained_model;ai_trained_model"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $app = "dist/Satis-FACE-tion"
+          New-Item -ItemType Directory -Force "$app/user_facial_images" | Out-Null
+          Copy-Item LICENSE "$app/LICENSE.txt"
+          Compress-Archive -Path $app -DestinationPath "Satis-FACE-tion-win-x64.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Satis-FACE-tion-win-x64
+          path: Satis-FACE-tion-win-x64.zip
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" Satis-FACE-tion-win-x64.zip
+          --title "Satis-FACE-tion ${{ github.ref_name }}"
+          --notes "Windows 10 or 11, 64-bit, with a webcam. Unzip the file, then open Satis-FACE-tion.exe. Download page: https://darwincamahalan.github.io/satis-face-tion/"
