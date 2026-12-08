@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2c42"/><stop offset="1" stop-color="#12121a"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceaf2"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0abfc"/><stop offset="1" stop-color="#a21caf"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#000" flood-opacity=".38"/></filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="190" fill="url(#bg)"/>
+  <rect x="232" y="220" width="560" height="580" rx="104" fill="url(#card)" filter="url(#sh)"/>
+  <g fill="none" stroke="url(#ac)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M296 380v-56a40 40 0 0 1 40-40h56"/>
+    <path d="M632 284h56a40 40 0 0 1 40 40v56"/>
+    <path d="M296 640v56a40 40 0 0 0 40 40h56"/>
+  </g>
+  <circle cx="512" cy="500" r="150" fill="none" stroke="url(#ac)" stroke-width="32"/>
+  <circle cx="460" cy="462" r="22" fill="url(#ac)"/>
+  <circle cx="564" cy="462" r="22" fill="url(#ac)"/>
+  <path d="M440 540q72 70 144 0" fill="none" stroke="url(#ac)" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="742" cy="748" r="132" fill="#14141c"/>
+  <circle cx="742" cy="748" r="106" fill="url(#ac)"/>
+  <path d="M742 676l20.6 41.8 46.1 6.7-33.4 32.5 7.9 45.9L742 781.2l-41.2 21.7 7.9-45.9-33.4-32.5 46.1-6.7z" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+</svg>
